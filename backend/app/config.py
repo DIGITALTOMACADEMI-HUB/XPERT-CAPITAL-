@@ -24,6 +24,10 @@ def load(overrides=None):
         "TRUSTED_PROXIES": int(e.get("TRUSTED_PROXIES", "1")),
         "FRONTEND_DIST": e.get("FRONTEND_DIST", ""),
         "SELECTION_HOUR": int(e.get("SELECTION_HOUR", "7")),
+        # IA gratuite (Groq)
+        "GROQ_API_KEY": e.get("GROQ_API_KEY", ""),
+        "AI_ENABLED": e.get("AI_ENABLED", "1") == "1",
+        "AI_MODEL": e.get("AI_MODEL", "llama-3.1-8b-instant"),
     }
     if overrides:
         cfg.update(overrides)
